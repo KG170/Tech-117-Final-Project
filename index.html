@@ -340,70 +340,73 @@
 // Stop: The motor stop rotates and the garage door pauses.
 // Down: The motor rotates backward to lower the garege door.
 
-//IR receiver pin
-const int receiverpin = 11;
+#include <IRremote.h>
 
-// Motor pins
-const int trigPin = 9;
-const int echoPin = 10;
 
-// Passive buzzer pin
-const int buzzer = 11;
+
+const int irReceiverPin = 11;
+const int IN1 = 5;
+const int IN2 = 6;
+
+
+
+// Change these after you see the real codes in the Serial Monitor
+#define BUTTON_1 0xE718FF00
+#define BUTTON_0 0xAD52FF00
+
+const int SPEED = 60; // 0-255, start low
+
+void motorStop() {
+
+ analogWrite(IN1, 0);
+ analogWrite(IN2, 0);
+}
+
+
 
 void setup() {
-  pinMode(greenLED, OUTPUT);
-  pinMode(yellowLED, OUTPUT);
-  pinMode(redLED, OUTPUT);
-  pinMode(trigPin, OUTPUT);
-  pinMode(echoPin, INPUT);
-  Serial.begin(9600);
+
+ Serial.begin(9600);
+ IrReceiver.begin(irReceiverPin, ENABLE_LED_FEEDBACK);
+ pinMode(IN1, OUTPUT);
+ pinMode(IN2, OUTPUT);
+
+ motorStop();
 }
+
+
 
 void loop() {
-  // Measure distance
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(2);
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
 
-  long duration = pulseIn(echoPin, HIGH);
-  long distance = duration * 0.034 / 2;
+ if (IrReceiver.decode()) {
 
-  Serial.print("Distance: ");
-  Serial.print(distance);
-  Serial.println(" cm");
-  
-  //Error in measurement:
-  if (distance <= 0)
-    return;
+  unsigned long irCode = IrReceiver.decodedIRData.decodedRawData;
+  Serial.println(irCode, HEX);
 
-  //Too close:
-  if (distance <= 10) {
-    digitalWrite(greenLED, LOW);
-    digitalWrite(yellowLED, LOW);
-    digitalWrite(redLED, HIGH);
-    tone(buzzer, 500); // Play 500Hz tone
-    return;
+
+
+  if (irCode == BUTTON_1) {
+
+   analogWrite(IN1, SPEED);
+   analogWrite(IN2, 0);
+   delay(1000);
+
+   motorStop();
+
+  } else if (irCode == BUTTON_0) {
+
+   analogWrite(IN1, 0);
+   analogWrite(IN2, SPEED);
+   delay(1000);
+   motorStop();
+
   }
 
-  //Midrange:
-  if (distance <= 30) {
-    digitalWrite(greenLED, LOW);
-    digitalWrite(yellowLED, HIGH);
-    digitalWrite(redLED, LOW);
-    tone(buzzer, 300); // Play 300Hz tone
-    return;
-  }
+  IrReceiver.resume();
+ }
 
-  //Normal status:
-  digitalWrite(greenLED, HIGH);
-  digitalWrite(yellowLED, LOW);
-  digitalWrite(redLED, LOW);
-  noTone(buzzer); // stop buzzer
-
-  delay(100);
 }
+  
     </code>
   </pre>
 
