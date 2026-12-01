@@ -407,6 +407,11 @@ void loop() {
       The system is cost-effective and sustainable due to its reusable components. It also highlights 
       how smart-home technology can improve convenience and accessibility in everyday life.</p>
 
+    <h4>Challenge we faced<h4>
+    <p>During testing, the Tinkercad simulation operated as expected because the virtual components did not model the full power 
+      requirements of the DC motor. However, when the circuit was assembled physically, the motor did not receive enough current directly from
+      the Arduino Uno. To solve this issue, a motor driver bridge was added between the Arduino and the motor. The bridge allowed the motor 
+      to draw the required current while still being controlled by the Arduino.</p>
     <h4>Future Expansions.</h4>
      <p>
     <ul>
