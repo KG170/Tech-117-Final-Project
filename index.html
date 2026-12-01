@@ -336,25 +336,17 @@
 // Remote Controlled Garage Door
 // Author: Kutay Gedik, Rankira Coke , Jiajun He
 // Nov 24, 2026
-// Up: The motor rotates forward to rise the garage door.
-// Stop: The motor stop rotates and the garage door pauses.
-// Down: The motor rotates backward to lower the garege door.
 
-#include <IRremote.h>
-
-
+#include<IRremote.h>
 
 const int irReceiverPin = 11;
 const int IN1 = 5;
 const int IN2 = 6;
 
-
-
-// Change these after you see the real codes in the Serial Monitor
 #define BUTTON_1 0xE718FF00
 #define BUTTON_0 0xAD52FF00
 
-const int SPEED = 60; // 0-255, start low
+const int SPEED = 60;
 
 void motorStop() {
 
@@ -362,10 +354,7 @@ void motorStop() {
  analogWrite(IN2, 0);
 }
 
-
-
 void setup() {
-
  Serial.begin(9600);
  IrReceiver.begin(irReceiverPin, ENABLE_LED_FEEDBACK);
  pinMode(IN1, OUTPUT);
@@ -375,14 +364,11 @@ void setup() {
 }
 
 
-
 void loop() {
 
  if (IrReceiver.decode()) {
-
   unsigned long irCode = IrReceiver.decodedIRData.decodedRawData;
   Serial.println(irCode, HEX);
-
 
 
   if (irCode == BUTTON_1) {
