@@ -82,7 +82,7 @@
 
     <h4>Project Goals</h4>
     <p><strong>Our goal</strong> is to create a fuctional garage door that is controlable via different inputs on a remote control. The directional 
-      buttons on the remote will control servos that affect the position of the door. We may add optional extra elements,such as an 
+      buttons on the remote will control DC motor that affect the position of the door. We may add optional extra elements,such as an 
       ultrasonic distance sensor, reactive LEDs, or active/passive buzzers for different but related purposes. <strong>Our success</strong> will be
       measured by the functionality of our main goal, the garage door. We must program inputs on a remote control to communicate with the motor
       that will be connected to the door. There will be two main inputs. Up & Down. If the garage door is responsive to the inputs, we will consider 
@@ -90,13 +90,13 @@
     </p> 
     
     <h4>Possible Challenges and Solutions</h4>
-  <p><strong>Challenges</strong> we may face include limited materials, programming errors, wiring issues, mechanical problems with the servo motor, remote-control
+  <p><strong>Challenges</strong> we may face include limited materials, programming errors, wiring issues, mechanical problems with the DC motor, remote-control
   communication failures, and time constraints. Designing a garage door that operates smoothly while maintaining a clean and compact appearance may also be difficult.
   </p>
  
   <p><strong>Solutions</strong> include testing each component before assembly and troubleshooting the code in small sections rather than all at once. 
-  If the servo motor lacks the proper movement, we can adjust the design or revise the programming. To prevent wiring mistakes, we will label connections
-  and test circuits will help ensure the project is completed on time and functions as intended.
+  If the DC motor lacks the proper movement, we can adjust the design or revise the programming. To prevent wiring mistakes, we will label connections
+  and test circuits to help ensure the project is completed on time and functions as intended.
 </p>
   </section>
   
@@ -112,13 +112,13 @@
     <ul>
   <li>
   <strong>Materials:</strong> The garage door prototype is constructed using reusable electronic components and lightweight building materials.
-    Components such as the Arduino Uno, servo motor, sensors, and LEDs can be reused in multiple projects, reducing waste and extending the
+    Components such as the Arduino Uno, DC motor, and H-bridge motor driver can be reused in multiple projects, reducing waste and extending the
     lifespan of the materials.
 </li>
 
   <li>
   <strong>Energy Efficiency:</strong> The automated garage door system consumes very little electrical power because the Arduino and sensors
-  only require lower voltage. The servo motor only draws significant power while the garage door is moving, making the system energy-efficient
+  only require lower voltage. The DC motor only draws significant power while the garage door is moving, making the system energy-efficient
   compared to larger systems.
   </li>
 
@@ -293,13 +293,47 @@
         </a>
       </td>
     </tr>
+    <tr>
+  <td>L298N H-Bridge Motor Driver</td>
+  <td>1</td>
+  <td>$4.99 CAD</td>
+  <td>$4.99 CAD</td>
+  <td>
+    <a href="https://www.amazon.ca/dp/B0GWSFYF49" target="_blank" rel="noopener noreferrer">
+      Amazon Canada
+    </a>
+  </td>
+</tr>
+   <tr>
+  <td>Battery Holder (4-Pack)</td>
+  <td>1</td>
+  <td>$3.40 CAD</td>
+  <td>$13.59 CAD</td>
+  <td>
+    <a href="https://www.amazon.ca/dp/B07X6T4458" target="_blank" rel="noopener noreferrer">
+      Amazon Canada
+    </a>
+  </td>
+</tr>
+
+<tr>
+  <td>Duracell Coppertop AA Batteries (8-Pack)</td>
+  <td>8</td>
+  <td>$10.98 CAD</td>
+  <td>$10.98 CAD</td>
+  <td>
+    <a href="https://www.homedepot.ca/product/duracell-coppertop-aa-batteries-8-pack/1000105206" target="_blank" rel="noopener noreferrer">
+      Home Depot Canada
+    </a>
+  </td>
+</tr> 
   </tbody>
 
   <tfoot>
     <tr>
       <td colspan="2"><strong>Total</strong></td>
-      <td><strong>$50.72 CAD</strong></td>
-      <td><strong>$90.74 CAD</strong></td>
+      <td><strong>$70.09 CAD</strong></td>
+      <td><strong>$120.30 CAD</strong></td>
       <td>—</td>
     </tr>
   </tfoot>
@@ -309,7 +343,7 @@
   <section id="prototype">
     <h2>Prototype</h2>
     <p>The following image shows the assembled prototype on a breadboard.</p>
-    <img  id="prototypeImage" src="prototype.jpg" alt="Collision warning system prototype">
+    <img  id="prototypeImage" src="prototype.jpg" alt="Remote control garage door prototype">
   </section>
 
   <section id="code">
@@ -432,10 +466,10 @@ void stopMotor() {
       The system is cost-effective and sustainable due to its reusable components. It also highlights 
       how smart-home technology can improve convenience and accessibility in everyday life.</p>
 
-    <h4>Challenge we faced<h4>
+    <h4>Challenge we faced</h4>
     <p>During testing, the Tinkercad simulation operated as expected because the virtual components did not model the full power 
       requirements of the DC motor. However, when the circuit was assembled physically, the motor did not receive enough current directly from
-      the Arduino Uno. To solve this issue, a motor driver bridge was added between the Arduino and the motor. The bridge allowed the motor 
+      the Arduino Uno. To solve this issue, an L298N H-bridge motor driver was added between the Arduino and the motor. The bridge allowed the motor 
       to draw the required current while still being controlled by the Arduino.</p>
     <h4>Future Expansions.</h4>
      <p>
