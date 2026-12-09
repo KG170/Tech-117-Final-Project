@@ -315,8 +315,7 @@
   <section id="code">
     <h2>Arduino Code</h2>
     <p>The following Arduino code controls the automated garage door system, processing infrared remote inputs
-      to operate the servo motor while managing optional features such as LEDs, buzzers, and distance sensors
-      for added functionality and safety.</p>
+      to operate the DC motor.</p>
 <div class="code-container" style="position: relative;">
       <button class="copy-btn" onclick="copyCode()" 
               style="position:absolute; top:8px; right:8px; z-index:10;">
@@ -330,62 +329,88 @@
 // Author: Kutay Gedik, Rankira Coke , Jiajun He
 // Nov 24, 2026
 
-#include<IRremote.h>
+#include <IRremote.h>
 
-const int irReceiverPin = 11;
-const int IN1 = 5;
-const int IN2 = 6;
+// ---------- Pin assignments ----------
+const int IR_PIN = 11; // IR receiver signal wire
+const int IN1 = 6;     // L298N IN1 (motor direction 1: door up)
+const int IN2 = 7;     // L298N IN2 (motor direction 2: door down)
+const int ENA = 9;     // L298N ENA (pin controlling door motor speed)
 
-#define BUTTON_1 0xE718FF00
-#define BUTTON_0 0xAD52FF00
+// ---------- Remote button codes ----------
+const uint16_t CMD_FORWARD = 24;  // Remote button that raises the door (up arrow)
+const uint16_t CMD_BACKWARD = 82; // Remote button that lowers the door (down arrow)
 
-const int SPEED = 60;
-
-void motorStop() {
-
- analogWrite(IN1, 0);
- analogWrite(IN2, 0);
-}
+// ---------- Motor settings ----------
+const int SLOW_SPEED = 130;             // value (0-255), about 50% power
+const unsigned long RUN_TIME_MS = 2000; // Motor runs 2 seconds per press
 
 void setup() {
- Serial.begin(9600);
- IrReceiver.begin(irReceiverPin, ENABLE_LED_FEEDBACK);
- pinMode(IN1, OUTPUT);
- pinMode(IN2, OUTPUT);
+  Serial.begin(9600); // Start serial monitor for debugging
 
- motorStop();
+  // Start the IR receiver and blink the board LED when a signal arrives
+  IrReceiver.begin(IR_PIN, ENABLE_LED_FEEDBACK);
+
+  // Set the motor driver pins as outputs
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(ENA, OUTPUT);
+
+  stopMotor(); // Make sure the door motor is off at startup
+  Serial.println("Ready. Press forward (24) or backward (82) on IR remote.");
 }
-
 
 void loop() {
+  // Check if a new IR signal has been received and decoded
+  if (IrReceiver.decode()) {
 
- if (IrReceiver.decode()) {
-  unsigned long irCode = IrReceiver.decodedIRData.decodedRawData;
-  Serial.println(irCode, HEX);
+    // Ignore "repeat" signals sent while a button is held down,
+    // so holding the button doesn't trigger the door again
+    if (!(IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT)) {
+      uint16_t cmd = IrReceiver.decodedIRData.command;        // Which button was pressed
+      uint32_t raw = IrReceiver.decodedIRData.decodedRawData; // Full raw signal
 
+      // Print received values
+      Serial.print("Cmd: ");
+      Serial.print(cmd);
+      Serial.print(" | Raw: 0x");
+      Serial.println(raw, HEX);
 
-  if (irCode == BUTTON_1) {
+      if (cmd == CMD_FORWARD) {
+        spinForward(SLOW_SPEED); // Raise the door
+        delay(RUN_TIME_MS);      // Let it travel for 2 seconds 
+        stopMotor();             // Stop the door at the top
+      } else if (cmd == CMD_BACKWARD) {
+        spinBackward(SLOW_SPEED); // Lower the door
+        delay(RUN_TIME_MS);       // Let it travel for 2 seconds
+        stopMotor();              // Stop the door at the bottom
+      }
+    }
 
-   analogWrite(IN1, SPEED);
-   analogWrite(IN2, 0);
-   delay(1000);
-
-   motorStop();
-
-  } else if (irCode == BUTTON_0) {
-
-   analogWrite(IN1, 0);
-   analogWrite(IN2, SPEED);
-   delay(1000);
-   motorStop();
-
+    IrReceiver.resume(); // Get the receiver ready for the next signal
   }
-
-  IrReceiver.resume();
- }
-
 }
-  
+
+// Raise the door: IN1 high, IN2 low
+void spinForward(int speedVal) {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  analogWrite(ENA, speedVal); // Set motor speed using PWM
+}
+
+// Lower the door: IN1 low, IN2 high
+void spinBackward(int speedVal) {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  analogWrite(ENA, speedVal);
+}
+
+// Stop the door motor: both direction pins low and speed set to 0
+void stopMotor() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  analogWrite(ENA, 0);
+}
     </code>
   </pre>
 
