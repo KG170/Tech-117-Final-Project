@@ -51,13 +51,12 @@
     <img src="" alt="">
 </div>
 
-  <section id="information">
+   <section id="information">
     <h2>Project Information</h2>
     <p><strong>Course:</strong> TECH 117 (Computer Engineering Technology, Fall 2026)</p>
     <p><strong>Instructor:</strong> Ph.D. Ana Rodrigues</p>
     <p><strong>Team Members:</strong></p>
     <ul>
-  
       <li>Kutay Gedik</li>
       <li>Rankira Coke</li>
       <li>Jiajun He</li>
@@ -65,285 +64,293 @@
   </section>
 
   <section id="introduction">
-    <h2>Introduction</h2>  
-    
+    <h2>Introduction</h2>
+
     <h4>The Problem</h4>
-    <p> Many homeowners face difficulties when opening and closing garage doors, especially during bad weather or when carrying groceries and other items. Traditional 
-    garage doors can also be inconvenient for the elderly or people with mobility issue. Manually gargage doors may be less efficient and lack safety features that 
-    modern smart-home technologies provide. Our project addresses these issues by creating an automated garage door system that can be controlled by an infared remote, 
+    <p>Many homeowners face difficulties when opening and closing garage doors, especially during bad weather or when carrying groceries and other items. Traditional
+    garage doors can also be inconvenient for the elderly or people with mobility issues. Manual garage doors may be less efficient and lack safety features that
+    modern smart-home technologies provide. Our project addresses these issues by creating an automated garage door system that can be controlled by an infrared remote,
     making access to the garage safer, easier, and more convenient.
     </p>
-    
+
     <h4>Sustainable Development Goals</h4>
-     <p>Our project aligns with the United Nations' Sustainable Development Goals (SDGs), particually SDG 9 (Industry, Innovation, and Infrastructure), SDG 10 (Reduced
-    Inequalities), and SDG 11 (Sustainable Cities and Communities). By implementing an automated garage door system, we demostrate innovation through electronic control
+    <p>Our project aligns with the United Nations' Sustainable Development Goals (SDGs), particularly SDG 9 (Industry, Innovation, and Infrastructure), SDG 10 (Reduced
+    Inequalities), and SDG 11 (Sustainable Cities and Communities). By implementing an automated garage door system, we demonstrate innovation through electronic control
     systems (SDG 9), improve accessibility for individuals with mobility issues (SDG 10), and contribute to the development of smarter and more accessible homes (SDG 11).
-    </p>  
+    </p>
 
     <h4>Project Goals</h4>
-    <p><strong>Our goal</strong> is to create a fuctional garage door that is controlable via different inputs on a remote control. The directional 
-      buttons on the remote will control DC motor that affect the position of the door. We may add optional extra elements,such as an 
+    <p><strong>Our goal</strong> is to create a functional garage door that is controllable via different inputs on a remote control. The directional
+      buttons on the remote will control the DC motor that affects the position of the door. We may add optional extra elements, such as an
       ultrasonic distance sensor, reactive LEDs, or active/passive buzzers for different but related purposes. <strong>Our success</strong> will be
       measured by the functionality of our main goal, the garage door. We must program inputs on a remote control to communicate with the motor
-      that will be connected to the door. There will be two main inputs. Up & Down. If the garage door is responsive to the inputs, we will consider 
-      that a success. If our main goal is succesful, we will go beyond and attempt to add the extra elements mentioned previously.
-    </p> 
-    
+      that will be connected to the door. There will be two main inputs: Up &amp; Down. If the garage door is responsive to the inputs, we will consider
+      that a success. If our main goal is successful, we will go beyond and attempt to add the extra elements mentioned previously.
+    </p>
+
     <h4>Possible Challenges and Solutions</h4>
-  <p><strong>Challenges</strong> we may face include limited materials, programming errors, wiring issues, mechanical problems with the DC motor, remote-control
-  communication failures, and time constraints. Designing a garage door that operates smoothly while maintaining a clean and compact appearance may also be difficult.
-  </p>
- 
-  <p><strong>Solutions</strong> include testing each component before assembly and troubleshooting the code in small sections rather than all at once. 
-  If the DC motor lacks the proper movement, we can adjust the design or revise the programming. To prevent wiring mistakes, we will label connections
-  and test circuits to help ensure the project is completed on time and functions as intended.
-</p>
+    <p><strong>Challenges</strong> we may face include limited materials, programming errors, wiring issues, mechanical problems with the DC motor, remote-control
+    communication failures, and time constraints. Designing a garage door that operates smoothly while maintaining a clean and compact appearance may also be difficult.
+    </p>
+
+    <p><strong>Solutions</strong> include testing each component before assembly and troubleshooting the code in small sections rather than all at once.
+    If the DC motor lacks the proper movement, we can adjust the design or revise the programming. To prevent wiring mistakes, we will label connections
+    and test circuits to help ensure the project is completed on time and functions as intended.
+    </p>
   </section>
-  
+
   <section id="circuit-diagram">
     <h2>Circuit Diagram</h2>
-    <p>The remote's inputs sends signals to the DC motor; the Arduino tells the motor to adjust its postitoining according to the remote's imputs
-      thresholds.</p>
+    <p>The IR remote sends signals to the IR receiver. The Arduino decodes them and controls the DC motor through the L298N motor driver to raise or lower the door.</p>
     <img src="remote-control-door-Arduino.jpg" alt="Arduino remote control garage door">
   </section>
 
   <section id="environment">
     <h2>Environmental Impact Assessment</h2>
     <ul>
-  <li>
-  <strong>Materials:</strong> The garage door prototype is constructed using reusable electronic components and lightweight building materials.
-    Components such as the Arduino Uno, DC motor, and H-bridge motor driver can be reused in multiple projects, reducing waste and extending the
-    lifespan of the materials.
-</li>
+      <li>
+        <strong>Materials:</strong> The garage door prototype is constructed using reusable electronic components and lightweight building materials.
+        Components such as the Arduino Uno, DC motor, and H-bridge motor driver can be reused in multiple projects, reducing waste and extending the
+        lifespan of the materials.
+      </li>
 
-  <li>
-  <strong>Energy Efficiency:</strong> The automated garage door system consumes very little electrical power because the Arduino and sensors
-  only require lower voltage. The DC motor only draws significant power while the garage door is moving, making the system energy-efficient
-  compared to larger systems.
-  </li>
+      <li>
+        <strong>Energy Efficiency:</strong> The automated garage door system consumes very little electrical power because the Arduino and motor driver
+        only require low voltage. The DC motor only draws significant power while the garage door is moving, making the system energy-efficient
+        compared to larger systems.
+      </li>
 
-  <li>
-  <strong>Accessibility and Sustainability:</strong> By automating the garage door, the project improves accessibility for individuals with mobility 
-  challenges and promotes the development of smart-home technologies that make everyday tasks safer and more convenient.
-  </li>
+      <li>
+        <strong>Batteries:</strong> The motor is powered by AA batteries, which will eventually need to be replaced and can generate small amounts of waste.
+        Using rechargeable batteries would reduce this impact.
+      </li>
 
-  <li>
-  <strong>Reusability:</strong> All electronic components can be disconnected and reused in other Arduino projects. 
-  This modular design helps reduce electronic waste and encourages sustainable use of technology.
-  </li>
+      <li>
+        <strong>Accessibility and Sustainability:</strong> By automating the garage door, the project improves accessibility for individuals with mobility
+        challenges and promotes the development of smart-home technologies that make everyday tasks safer and more convenient.
+      </li>
 
-  <li>
-    <strong>Waste Reduction:</strong> Testing the design on a small-scale prototype minimizes wasted materials 
-    and allows problems to be solved before implementing a larger system.
-  </li>
+      <li>
+        <strong>Reusability:</strong> All electronic components can be disconnected and reused in other Arduino projects.
+        This modular design helps reduce electronic waste and encourages sustainable use of technology.
+      </li>
 
-  <li>
-    <strong>Packaging and Transportation:</strong> Purchasing multiple components from the same supplier can reduce packaging materials and 
-    transportation emissions associated with shipping.
-  </li>
-      <h3>Comparative Analysis of Technologies</h3>
+      <li>
+        <strong>Waste Reduction:</strong> Testing the design on a small-scale prototype minimizes wasted materials
+        and allows problems to be solved before implementing a larger system.
+      </li>
 
-<table border="1">
-  <tr>
-    <th>Technology</th>
-    <th>Advantages</th>
-    <th>Disadvantages</th>
-    <th>Sustainability Evaluation</th>
-  </tr>
-
-  <tr>
-    <td><strong>Infrared (IR) Remote Control</strong></td>
-    <td>
-      <ul>
-        <li>Simple and inexpensive.</li>
-        <li>Easy to program with Arduino.</li>
-        <li>Provides direct user control.</li>
-      </ul>
-    </td>
-    <td>
-      <ul>
-        <li>Requires line-of-sight between the remote and receiver.</li>
-        <li>Limited operating range.</li>
-        <li>Batteries in remotes must eventually be replaced.</li>
-      </ul>
-    </td>
-    <td>
-      Uses very little power and inexpensive reusable components. However, battery replacement can generate small amounts of waste over time.
-    </td>
-  </tr>
-
-  <tr>
-    <td><strong>Ultrasonic Sensor</strong></td>
-    <td>
-      <ul>
-        <li>Can automatically detect approaching objects.</li>
-        <li>Improves accessibility and convenience.</li>
-        <li>Adds an extra layer of safety.</li>
-      </ul>
-    </td>
-    <td>
-      <ul>
-        <li>More complex programming and setup.</li>
-        <li>May be affected by environmental conditions.</li>
-        <li>Can trigger unintentionally if objects are detected.</li>
-      </ul>
-    </td>
-    <td>
-      Eliminates the need for batteries in a handheld remote and promotes efficient operation by only activating when an object is detected. The additional 
-      sensor slightly increases material usage but remains reusable.
-    </td>
-  </tr>
-</table>
+      <li>
+        <strong>Packaging and Transportation:</strong> Purchasing multiple components from the same supplier can reduce packaging materials and
+        transportation emissions associated with shipping.
+      </li>
     </ul>
+
+    <h3>Comparative Analysis of Technologies</h3>
+
+    <table border="1">
+      <tr>
+        <th>Technology</th>
+        <th>Advantages</th>
+        <th>Disadvantages</th>
+        <th>Sustainability Evaluation</th>
+      </tr>
+
+      <tr>
+        <td><strong>Infrared (IR) Remote Control</strong></td>
+        <td>
+          <ul>
+            <li>Simple and inexpensive.</li>
+            <li>Easy to program with Arduino.</li>
+            <li>Provides direct user control.</li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li>Requires line-of-sight between the remote and receiver.</li>
+            <li>Limited operating range.</li>
+            <li>Batteries in remotes must eventually be replaced.</li>
+          </ul>
+        </td>
+        <td>
+          Uses very little power and inexpensive reusable components. However, battery replacement can generate small amounts of waste over time.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Ultrasonic Sensor</strong></td>
+        <td>
+          <ul>
+            <li>Can automatically detect approaching objects.</li>
+            <li>Improves accessibility and convenience.</li>
+            <li>Adds an extra layer of safety.</li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li>More complex programming and setup.</li>
+            <li>May be affected by environmental conditions.</li>
+            <li>Can trigger unintentionally if objects are detected.</li>
+          </ul>
+        </td>
+        <td>
+          Eliminates the need for batteries in a handheld remote and promotes efficient operation by only activating when an object is detected. The additional
+          sensor slightly increases material usage but remains reusable.
+        </td>
+      </tr>
+    </table>
   </section>
-<section id="bom">
-  <h2>Bill of Materials (BoM)</h2>
-<table>
-  <thead>
-    <tr>
-      <th>Item</th>
-      <th>Qty Needed</th>
-      <th>Cost Used</th>
-      <th>Package Cost</th>
-      <th>Source</th>
-    </tr>
-  </thead>
 
-  <tbody>
-    <tr>
-      <td>Arduino UNO</td>
-      <td>1</td>
-      <td>$30.56 CAD</td>
-      <td>$30.56 CAD</td>
-      <td>
-        <a href="https://www.amazon.ca/Arduino-A000066-Microcontroller-Connectivity-Prototyping/dp/B008GRTSV6" target="_blank" rel="noopener noreferrer">
-          Amazon Canada
-        </a>
-      </td>
-    </tr>
+  <section id="bom">
+    <h2>Bill of Materials (BoM)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty Needed</th>
+          <th>Cost Used</th>
+          <th>Package Cost</th>
+          <th>Source</th>
+        </tr>
+      </thead>
 
-    <tr>
-      <td>Breadboard</td>
-      <td>1</td>
-      <td>$3.20 CAD</td>
-      <td>$3.20 CAD</td>
-      <td>
-        <a href="https://www.digikey.ca/en/products/detail/olimex-ltd/BREADBOARD-1/21662422" target="_blank" rel="noopener noreferrer">
-          DigiKey
-        </a>
-      </td>
-    </tr>
+      <tbody>
+        <tr>
+          <td>Arduino UNO</td>
+          <td>1</td>
+          <td>$30.56 CAD</td>
+          <td>$30.56 CAD</td>
+          <td>
+            <a href="https://www.amazon.ca/dp/B008GRTSV6" target="_blank" rel="noopener noreferrer">
+              Amazon Canada
+            </a>
+          </td>
+        </tr>
 
-    <tr>
-      <td>IR Remote Kit</td>
-      <td>1</td>
-      <td>$6.99 CAD</td>
-      <td>$6.99 CAD</td>
-      <td>
-        <a href="https://www.canadarobotix.com/products/1257" target="_blank" rel="noopener noreferrer">
-          Canada Robotix
-        </a>
-      </td>
-    </tr>
+        <tr>
+          <td>Breadboard</td>
+          <td>1</td>
+          <td>$3.20 CAD</td>
+          <td>$3.20 CAD</td>
+          <td>
+            <a href="https://www.digikey.ca/en/products/detail/olimex-ltd/BREADBOARD-1/21662422" target="_blank" rel="noopener noreferrer">
+              DigiKey
+            </a>
+          </td>
+        </tr>
 
-    <tr>
-      <td>DC Gear Motor (4-Pack)</td>
-      <td>1</td>
-      <td>$2.92 CAD</td>
-      <td>$11.69 CAD</td>
-      <td>
-        <a href="https://www.amazon.ca/D-FLIFE-Motor-Gearbox-200RPM-Ratio/dp/B0C3LYZHB8?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A6DS8EPUNWIZT" target="_blank" rel="noopener noreferrer">
-          Amazon Canada
-        </a>
-      </td>
-    </tr>
+        <tr>
+          <td>IR Remote Kit</td>
+          <td>1</td>
+          <td>$6.99 CAD</td>
+          <td>$6.99 CAD</td>
+          <td>
+            <a href="https://www.canadarobotix.com/products/1257" target="_blank" rel="noopener noreferrer">
+              Canada Robotix
+            </a>
+          </td>
+        </tr>
 
-    <tr>
-      <td>Wheels (100-Pack)</td>
-      <td>2</td>
-      <td>$0.38 CAD</td>
-      <td>$19.19 CAD</td>
-      <td>
-        <a href="https://www.amazon.ca/dp/B0BFVXQX3N/ref=sspa_dk_detail_6?psc=1&pd_rd_i=B0BFVXQX3N&pd_rd_w=zYs1Z&content-id=amzn1.sym.74d8946d-6fd5-4629-bffd-b0df65e80145&pf_rd_p=74d8946d-6fd5-4629-bffd-b0df65e80145&pf_rd_r=HBC1SA4R4FD1BX2FQ1HC&pd_rd_wg=FFO4h&pd_rd_r=6357711a-7122-4aa9-92ae-a30279eaaba5&sp_csd=d2lkZ2V0TmFtZT1zcF9kZXRhaWw" target="_blank" rel="noopener noreferrer">
-          Amazon Canada
-        </a>
-      </td>
-    </tr>
+        <tr>
+          <td>DC Gear Motor (4-Pack)</td>
+          <td>1</td>
+          <td>$2.92 CAD</td>
+          <td>$11.69 CAD</td>
+          <td>
+            <a href="https://www.amazon.ca/dp/B0C3LYZHB8" target="_blank" rel="noopener noreferrer">
+              Amazon Canada
+            </a>
+          </td>
+        </tr>
 
-    <tr>
-      <td>Steel Rod (20-Pack)</td>
-      <td>1</td>
-      <td>$0.65 CAD</td>
-      <td>$13.09 CAD</td>
-      <td>
-        <a href="https://www.amazon.ca/-/fr/uxcell-rondes-solides-inoxydable-perforatrice/dp/B08M3LZRTT?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A30WUG2ZDGM0XM" target="_blank" rel="noopener noreferrer">
-          Amazon Canada
-        </a>
-      </td>
-    </tr>
+        <tr>
+          <td>Wheels (100-Pack)</td>
+          <td>2</td>
+          <td>$0.38 CAD</td>
+          <td>$19.19 CAD</td>
+          <td>
+            <a href="https://www.amazon.ca/dp/B0BFVXQX3N" target="_blank" rel="noopener noreferrer">
+              Amazon Canada
+            </a>
+          </td>
+        </tr>
 
-    <tr>
-      <td>Jumper Wires (M-M, M-F, F-F)</td>
-      <td>30</td>
-      <td>$6.02 CAD</td>
-      <td>$6.02 CAD</td>
-      <td>
-        <a href="https://www.amazon.ca/2-54mm-Dupont-Jumper-Cables-Female/dp/B09SXN7K1M" target="_blank" rel="noopener noreferrer">
-          Amazon Canada
-        </a>
-      </td>
-    </tr>
-    <tr>
-  <td>L298N H-Bridge Motor Driver</td>
-  <td>1</td>
-  <td>$4.99 CAD</td>
-  <td>$4.99 CAD</td>
-  <td>
-    <a href="https://www.amazon.ca/dp/B0GWSFYF49" target="_blank" rel="noopener noreferrer">
-      Amazon Canada
-    </a>
-  </td>
-</tr>
-   <tr>
-  <td>Battery Holder (4-Pack)</td>
-  <td>1</td>
-  <td>$3.40 CAD</td>
-  <td>$13.59 CAD</td>
-  <td>
-    <a href="https://www.amazon.ca/dp/B07X6T4458" target="_blank" rel="noopener noreferrer">
-      Amazon Canada
-    </a>
-  </td>
-</tr>
+        <tr>
+          <td>Steel Rod (20-Pack)</td>
+          <td>1</td>
+          <td>$0.65 CAD</td>
+          <td>$13.09 CAD</td>
+          <td>
+            <a href="https://www.amazon.ca/dp/B08M3LZRTT" target="_blank" rel="noopener noreferrer">
+              Amazon Canada
+            </a>
+          </td>
+        </tr>
 
-<tr>
-  <td>Duracell Coppertop AA Batteries (8-Pack)</td>
-  <td>8</td>
-  <td>$10.98 CAD</td>
-  <td>$10.98 CAD</td>
-  <td>
-    <a href="https://www.homedepot.ca/product/duracell-coppertop-aa-batteries-8-pack/1000105206" target="_blank" rel="noopener noreferrer">
-      Home Depot Canada
-    </a>
-  </td>
-</tr> 
-  </tbody>
+        <tr>
+          <td>Jumper Wires (M-M, M-F, F-F)</td>
+          <td>30</td>
+          <td>$6.02 CAD</td>
+          <td>$6.02 CAD</td>
+          <td>
+            <a href="https://www.amazon.ca/dp/B09SXN7K1M" target="_blank" rel="noopener noreferrer">
+              Amazon Canada
+            </a>
+          </td>
+        </tr>
 
-  <tfoot>
-    <tr>
-      <td colspan="2"><strong>Total</strong></td>
-      <td><strong>$70.09 CAD</strong></td>
-      <td><strong>$120.30 CAD</strong></td>
-      <td>—</td>
-    </tr>
-  </tfoot>
-</table>
-</section>
+        <tr>
+          <td>L298N H-Bridge Motor Driver</td>
+          <td>1</td>
+          <td>$4.99 CAD</td>
+          <td>$4.99 CAD</td>
+          <td>
+            <a href="https://www.amazon.ca/dp/B0GWSFYF49" target="_blank" rel="noopener noreferrer">
+              Amazon Canada
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Battery Holder (4-Pack)</td>
+          <td>1</td>
+          <td>$3.40 CAD</td>
+          <td>$13.59 CAD</td>
+          <td>
+            <a href="https://www.amazon.ca/dp/B07X6T4458" target="_blank" rel="noopener noreferrer">
+              Amazon Canada
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Duracell Coppertop AA Batteries (8-Pack)</td>
+          <td>8</td>
+          <td>$10.98 CAD</td>
+          <td>$10.98 CAD</td>
+          <td>
+            <a href="https://www.homedepot.ca/product/duracell-coppertop-aa-batteries-8-pack/1000105206" target="_blank" rel="noopener noreferrer">
+              Home Depot Canada
+            </a>
+          </td>
+        </tr>
+      </tbody>
+
+      <tfoot>
+        <tr>
+          <td colspan="2"><strong>Total</strong></td>
+          <td><strong>$70.09 CAD</strong></td>
+          <td><strong>$120.30 CAD</strong></td>
+          <td>—</td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
 
   <section id="prototype">
     <h2>Prototype</h2>
     <p>The following image shows the assembled prototype on a breadboard.</p>
-    <img  id="prototypeImage" src="prototype.jpg" alt="Remote control garage door prototype">
+    <img id="prototypeImage" src="prototype.jpg" alt="Remote control garage door prototype">
   </section>
 
   <section id="code">
@@ -458,67 +465,74 @@ void stopMotor() {
     </script>
   </section>
 
-
-
   <section id="conclusion">
     <h2>Conclusion</h2>
     <p>The project demonstrates the use of Arduino to control a garage door using an infrared remote and DC motor.
-      The system is cost-effective and sustainable due to its reusable components. It also highlights 
+      The system is cost-effective and sustainable due to its reusable components. It also highlights
       how smart-home technology can improve convenience and accessibility in everyday life.</p>
 
-    <h4>Challenge we faced</h4>
-    <p>During testing, the Tinkercad simulation operated as expected because the virtual components did not model the full power 
+    <h4>Challenges We Faced</h4>
+    <p>During testing, the Tinkercad simulation operated as expected because the virtual components did not model the full power
       requirements of the DC motor. However, when the circuit was assembled physically, the motor did not receive enough current directly from
-      the Arduino Uno. To solve this issue, an L298N H-bridge motor driver was added between the Arduino and the motor. The bridge allowed the motor 
+      the Arduino Uno. To solve this issue, an L298N H-bridge motor driver was added between the Arduino and the motor. The bridge allowed the motor
       to draw the required current while still being controlled by the Arduino.</p>
-    <h4>Future Expansions.</h4>
-     <p>
+
+    <h4>Future Expansions</h4>
     <ul>
       <li><strong>Ultrasonic Sensor</strong> - will allow all functions to work if user is in proximity</li>
       <li><strong>Reactive LEDs</strong> - will toggle on or off based on the garage door's positioning</li>
-      <li><strong>Buzzers</strong> - will activiate when garage door is in motion</li>
+      <li><strong>Buzzers</strong> - will activate when garage door is in motion</li>
     </ul>
-    </p>
   </section>
 
- <section id="references">
-  <h2>References</h2>
+  <section id="references">
+    <h2>References</h2>
 
-   <ul>
-  <li>
-    Arduino Project Hub. (2026, May 20).
-    <em>Smart automatic garage door system.</em>
-    Arduino Project Hub.
-    <a href="https://projecthub.arduino.cc/diyvolt/smart-automatic-garage-door-system-a9322b" target="_blank" rel="noopener noreferrer">
-      https://projecthub.arduino.cc/diyvolt/smart-automatic-garage-door-system-a9322b
-    </a>
-  </li>
-</ul>
-
-  <ul>
-    <li>
-      Instructables. (2013, November 5).
-      <em>Arduino infrared remote tutorial.</em>
-      Instructables.
-      <a href="https://www.instructables.com/Arduino-Infrared-Remote-tutorial/" target="_blank" rel="noopener noreferrer">
-      https://www.instructables.com/Arduino-Infrared-Remote-tutorial/
-  </a>
+    <ul>
+      <li>
+        Arduino Project Hub. (2021, June 12).
+        <em>L298n Motor driver Arduino | Motors | Motor Driver | L298n.</em>
+        Arduino Project Hub.
+        <a href="https://projecthub.arduino.cc/lakshyajhalani56/l298n-motor-driver-arduino-motors-motor-driver-l298n-7e1b3b" target="_blank" rel="noopener noreferrer">
+          https://projecthub.arduino.cc/lakshyajhalani56/l298n-motor-driver-arduino-motors-motor-driver-l298n-7e1b3b
+        </a>
       </li>
- 
-  </ul>
 
- <ul>
-  <li>
-    MEGA. (n.d.). <em>Project files and resources</em>. MEGA.
-    <a href="https://mega.nz/folder/F1gj0Y7L#vrf91AD2b5OowYc43dSR7Q/folder/Qogy3SKC" target="_blank" rel="noopener noreferrer">
-      https://mega.nz/folder/F1gj0Y7L#vrf91AD2b5OowYc43dSR7Q/folder/Qogy3SKC
-    </a>
-  </li>
-</ul>
-   
-</section>
+      <li>
+        Arduino Project Hub. (2024, April 25).
+        <em>How to use the L298N motor driver module.</em>
+        Arduino Project Hub.
+        <a href="https://projecthub.arduino.cc/hibit/how-to-use-the-l298n-motor-driver-module-0bb697" target="_blank" rel="noopener noreferrer">
+          https://projecthub.arduino.cc/hibit/how-to-use-the-l298n-motor-driver-module-0bb697
+        </a>
+      </li>
 
+      <li>
+        Arduino Project Hub. (2026, May 20).
+        <em>Smart automatic garage door system.</em>
+        Arduino Project Hub.
+        <a href="https://projecthub.arduino.cc/diyvolt/smart-automatic-garage-door-system-a9322b" target="_blank" rel="noopener noreferrer">
+          https://projecthub.arduino.cc/diyvolt/smart-automatic-garage-door-system-a9322b
+        </a>
+      </li>
 
+      <li>
+        Instructables. (2013, November 5).
+        <em>Arduino infrared remote tutorial.</em>
+        Instructables.
+        <a href="https://www.instructables.com/Arduino-Infrared-Remote-tutorial/" target="_blank" rel="noopener noreferrer">
+          https://www.instructables.com/Arduino-Infrared-Remote-tutorial/
+        </a>
+      </li>
+
+      <li>
+        MEGA. (n.d.). <em>Project files and resources</em>. MEGA.
+        <a href="https://mega.nz/folder/F1gj0Y7L#vrf91AD2b5OowYc43dSR7Q/folder/Qogy3SKC" target="_blank" rel="noopener noreferrer">
+          https://mega.nz/folder/F1gj0Y7L#vrf91AD2b5OowYc43dSR7Q/folder/Qogy3SKC
+        </a>
+      </li>
+    </ul>
+  </section>
 
 </body>
 
